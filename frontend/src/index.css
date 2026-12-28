@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+:root {
+  --cs-bg: #080d1b;
+  --cs-bg-secondary: #111a30;
+  --cs-card: #141e35;
+  --cs-primary: #635bff;
+  --cs-secondary: #00d9ff;
+  --cs-accent: #a855f7;
+  --cs-success: #00e5a8;
+  --cs-warning: #ffb547;
+  --cs-danger: #ff5470;
+  --cs-text: #eaf0ff;
+  --cs-text-muted: #9caac2;
+  --cs-border: rgba(156, 170, 194, 0.14);
+}
+
+@layer base {
+  body {
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--cs-bg);
+    color: var(--cs-text);
+    overflow-x: hidden;
+  }
+
+  code,
+  pre {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080d1b;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 91, 255, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 217, 255, 0.55);
+}
+
+/* Glassmorphism surfaces */
+.cs-glass {
+  background: linear-gradient(145deg, rgba(20, 30, 53, 0.82), rgba(17, 26, 48, 0.72));
+  border: 1px solid rgba(156, 170, 194, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 36px -18px rgba(0, 0, 0, 0.65);
+}
+
+.cs-glass-hover {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.cs-glass-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 217, 255, 0.38);
+  box-shadow:
+    0 20px 44px -20px rgba(0, 0, 0, 0.75),
+    0 0 24px -10px rgba(99, 91, 255, 0.45);
+}
+
+/* Animated gradient text */
+.cs-gradient-text {
+  background: linear-gradient(95deg, #eaf0ff 0%, #00d9ff 42%, #a855f7 80%, #635bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Animated command-center background */
+.cs-grid {
+  background-image:
+    linear-gradient(to right, rgba(99, 91, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 217, 255, 0.06) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+@keyframes csOrbFloat {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(26px, -22px) scale(1.08); }
+}
+
+.cs-orb-a {
+  animation: csOrbFloat 11s ease-in-out infinite;
+}
+.cs-orb-b {
+  animation: csOrbFloat 14s ease-in-out infinite reverse;
+}
+
+/* Glowing button */
+.cs-btn-primary {
+  background: linear-gradient(135deg, #635bff 0%, #8c52ff 50%, #00d9ff 100%);
+  background-size: 180% 180%;
+  background-position: 0% 50%;
+  color: #ffffff;
+  box-shadow: 0 8px 26px -8px rgba(99, 91, 255, 0.65);
+  transition: background-position 0.35s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+.cs-btn-primary:hover:not(:disabled) {
+  background-position: 100% 50%;
+  box-shadow:
+    0 12px 32px -8px rgba(0, 217, 255, 0.55),
+    0 0 22px -4px rgba(168, 85, 247, 0.55);
+  transform: translateY(-1px);
+}
+
+/* Data leakage laser scanner sweep */
+@keyframes csScanSweep {
+  0% { top: 0%; opacity: 0.2; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { top: 96%; opacity: 0.2; }
+}
+.cs-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #00d9ff, #a855f7, #00d9ff, transparent);
+  box-shadow: 0 0 20px 3px rgba(0, 217, 255, 0.75);
+  animation: csScanSweep 1.8s ease-in-out infinite;
+}
+
+/* Rotating shield orbit ring */
+@keyframes csSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes csSpinReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+.cs-spin-slow {
+  animation: csSpinSlow 24s linear infinite;
+}
+.cs-spin-reverse {
+  animation: csSpinReverse 18s linear infinite;
+}
+
+/* Loading skeleton shimmer */
+@keyframes csShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.cs-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(20, 30, 53, 0.9) 25%,
+    rgba(99, 91, 255, 0.16) 50%,
+    rgba(20, 30, 53, 0.9) 75%
+  );
+  background-size: 200% 100%;
+  animation: csShimmer 1.5s linear infinite;
+}
+
+/* Soft pulse */
+@keyframes softPulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+.animate-soft-pulse {
+  animation: softPulse 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-orb-a,
+  .cs-orb-b,
+  .cs-scan-line,
+  .cs-spin-slow,
+  .cs-spin-reverse,
+  .cs-skeleton,
+  .animate-soft-pulse {
+    animation: none;
+  }
+}
